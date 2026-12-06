@@ -1,0 +1,11 @@
+services:
+  python-app:
+    container_name: python-app-container
+    build:
+      args:
+        - ENV=development
+    volumes:
+      - .:/app
+    environment:
+      - APP_ENV=development
+    command: uvicorn main:app --host 0.0.0.0 --port 4000 --reload
